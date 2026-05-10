@@ -12,116 +12,161 @@
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <div class="browser-shell">
-      <div class="browser-bar" aria-hidden="true">
-        <div class="traffic">
-          <span></span><span></span><span></span>
-        </div>
-        <div class="browser-controls">
-          <span></span><span></span>
-        </div>
-        <div class="address">localhost:4287 · US Market Radar</div>
-        <div class="browser-actions">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
+    <div class="page-stage">
+      <div class="giant-word" aria-hidden="true">MARKET</div>
 
-      <header class="topbar">
-        <a class="brand" href="/">
-          <span class="brand-mark"></span>
-          <span>美股雷达</span>
-        </a>
-        <nav class="nav" aria-label="主导航">
-          <a href="#overview">首页</a>
-          <a href="#watchlist">自选池</a>
-          <a href="#news">新闻</a>
-          <a href="#analysis">机构观点</a>
-          <a href="#xwatch">X 关注</a>
-        </nav>
-        <div class="actions">
-          <span class="status" id="status">准备刷新</span>
-          <button id="refreshButton" type="button" title="刷新最新行情和新闻">刷新</button>
-        </div>
-      </header>
-
-      <main>
-        <section class="hero" id="overview">
-          <div class="hero-bg"></div>
-          <div class="float-card person-card left-card">
-            <strong id="leaderSymbol">NVDA</strong>
-            <span>当前领涨观察</span>
-            <div class="mini-line"><i></i></div>
+      <div class="app-shell">
+        <header class="topbar">
+          <a class="brand" href="/">
+            <span class="brand-mark"></span>
+            <span>MarketLume.Ai</span>
+          </a>
+          <nav class="nav" aria-label="主导航">
+            <a href="#overview">Home</a>
+            <a href="#watchlist">Watchlist</a>
+            <a href="#live">Live Flow</a>
+            <a href="#news">News</a>
+            <a href="#analysis">Sources</a>
+          </nav>
+          <div class="actions">
+            <span class="status" id="status">准备刷新</span>
+            <button id="refreshButton" type="button">Refresh</button>
           </div>
-          <div class="float-card person-card right-card">
-            <strong>Bloomberg / X</strong>
-            <span>机构与大咖信号</span>
-            <div class="mini-line"><i></i></div>
-          </div>
-          <div class="float-card center-card">
-            <span>本轮抓取</span>
-            <strong id="newsCount">--</strong>
-            <em>条中文标题资讯</em>
-          </div>
+        </header>
 
-          <div class="hero-copy">
-            <p class="eyebrow">US Market Intelligence</p>
-            <h1>读懂美股，<br>先看信号。</h1>
-            <p class="subtitle">围绕你的自选池自动聚合行情、机构媒体、财经分析和 X.com 关注源。新闻标题自动翻译成中文，英文原题保留在下方方便核对。</p>
-            <div class="hero-actions">
-              <button id="heroRefresh" type="button">更新资讯</button>
-              <a class="ghost-button" href="#news">查看新闻流</a>
-            </div>
-          </div>
-        </section>
+        <main>
+          <section class="hero" id="overview">
+            <div class="hero-grid" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+            <div class="hero-orbit" aria-hidden="true"></div>
 
-        <section class="logo-strip" aria-label="信息来源">
-          <span>Bloomberg</span>
-          <span>CNBC</span>
-          <span>MarketWatch</span>
-          <span>Yahoo Finance</span>
-          <span>Seeking Alpha</span>
-          <span>X.com</span>
-        </section>
-
-        <section id="watchlist" aria-label="自选池行情">
-          <div class="market-strip" id="quoteGrid"></div>
-        </section>
-
-        <section class="dashboard-grid">
-          <section class="panel watch-panel">
-            <div class="panel-header">
-              <h2>自选池速览</h2>
-              <span id="marketState">--</span>
-            </div>
-            <div id="watchSummary" class="watch-summary"></div>
-          </section>
-
-          <section class="panel news-panel" id="news">
-            <div class="panel-header news-header">
-              <div>
-                <h2>中文新闻流</h2>
-                <p>标题已自动翻译，按自选池匹配、来源权重和发布时间排序。</p>
+            <div class="hero-copy">
+              <p class="eyebrow">US Market Intelligence</p>
+              <h1>Track The Tape<br>Before It Moves</h1>
+              <p class="subtitle" id="marketBrief">聚合美股自选池、国内外快讯、Truth Social、估值视角与贪恐指数，让盘面变化先变成清晰信号。</p>
+              <div class="hero-actions">
+                <button id="heroRefresh" type="button">更新资讯</button>
+                <a class="ghost-button" href="#watchlist">查看自选股</a>
               </div>
-              <div class="filters" id="filters"></div>
             </div>
-            <div id="newsList" class="news-list"></div>
+
+            <article class="float-card points-card">
+              <span>Watchlist Leader</span>
+              <strong id="leaderSymbol">NVDA</strong>
+              <small id="leaderNote">当前领涨观察</small>
+              <div class="mini-line"><i></i></div>
+            </article>
+
+            <article class="float-card gauge-card" id="fearGreedPanel">
+              <span>Fear & Greed</span>
+              <strong>--</strong>
+              <small>等待数据</small>
+            </article>
+
+            <article class="float-card deal-card">
+              <span>Market Breadth</span>
+              <strong id="breadthScore">--</strong>
+              <small id="breadthNote">上涨 / 下跌</small>
+            </article>
+
+            <article class="float-card talk-card">
+              <span>大咖讨论</span>
+              <strong id="talkSymbol">AI</strong>
+              <small id="talkNote">等待新闻与观点信号</small>
+            </article>
+
+            <article class="float-card flash-card">
+              <span>Market Brief</span>
+              <strong id="flashHeadline">LIVE</strong>
+              <small id="flashNote">实时摘要生成中</small>
+            </article>
           </section>
 
-          <section class="panel source-panel" id="analysis">
-            <div class="panel-header">
-              <h2>机构/分析来源</h2>
-            </div>
-            <div id="sourceList" class="source-list"></div>
+          <section class="source-strip" aria-label="信息来源">
+            <span>Bloomberg</span>
+            <span>CNBC</span>
+            <span>MarketWatch</span>
+            <span>Yahoo Finance</span>
+            <span>财联社</span>
+            <span>金十数据</span>
           </section>
 
-          <section class="panel x-panel" id="xwatch">
-            <div class="panel-header">
-              <h2>X.com 关注源</h2>
+          <section class="light-section">
+            <div class="section-heading">
+              <p>AI Signal Board</p>
+              <h2>自选股卡片与大盘贪恐仪表盘</h2>
+              <span>点击任意股票卡片打开二级详情页，查看行情、估值、趋势、相关新闻与讨论信号。</span>
             </div>
-            <div id="xList" class="x-list"></div>
+
+            <section class="watchlist-section" id="watchlist" aria-label="自选池行情">
+              <div class="range-tabs" id="rangeTabs">
+                <button type="button" class="range-tab active" data-range="daily">日K</button>
+                <button type="button" class="range-tab" data-range="weekly">周K</button>
+                <button type="button" class="range-tab" data-range="monthly">月K</button>
+              </div>
+              <div class="market-strip" id="quoteGrid"></div>
+            </section>
+
+            <section class="dashboard-grid">
+              <section class="panel sentiment-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>美股大盘贪恐指数</h2>
+                    <p>按自选池涨跌、区间位置与动量综合生成。</p>
+                  </div>
+                </div>
+                <div id="sentimentPanel" class="sentiment-panel-body"></div>
+                <div id="valuationList" class="valuation-list"></div>
+              </section>
+
+              <section class="panel live-panel" id="live">
+                <div class="panel-header">
+                  <div>
+                    <h2>实时信息流</h2>
+                    <p>特朗普 Truth Social、行情异动、海外新闻和国内快讯。</p>
+                  </div>
+                </div>
+                <div id="eventStream" class="event-stream"></div>
+              </section>
+
+              <section class="panel news-panel" id="news">
+                <div class="panel-header news-header">
+                  <div>
+                    <h2>中文新闻流</h2>
+                    <p>按自选池匹配、来源权重和发布时间排序。</p>
+                  </div>
+                  <div class="filters" id="filters"></div>
+                </div>
+                <div id="newsList" class="news-list"></div>
+              </section>
+
+              <section class="panel source-panel" id="analysis">
+                <div class="panel-header">
+                  <h2>新闻与分析来源</h2>
+                </div>
+                <div id="sourceList" class="source-list"></div>
+              </section>
+
+              <section class="panel x-panel" id="xwatch">
+                <div class="panel-header">
+                  <h2>X.com 关注源</h2>
+                  <span id="marketState">--</span>
+                </div>
+                <div id="xList" class="x-list"></div>
+              </section>
+            </section>
           </section>
-        </section>
-      </main>
+        </main>
+      </div>
+    </div>
+
+    <div class="stock-modal" id="stockModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" type="button" data-close-modal>×</button>
+        <div id="modalContent"></div>
+      </section>
     </div>
 
     <script src="/app.js" type="module"></script>
