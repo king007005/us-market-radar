@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>美股资讯雷达</title>
+    <script>
+      if (location.protocol === "file:") {
+        location.replace("http://localhost:4287/");
+      }
+    </script>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="browser-shell">
+      <div class="browser-bar" aria-hidden="true">
+        <div class="traffic">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="browser-controls">
+          <span></span><span></span>
+        </div>
+        <div class="address">localhost:4287 · US Market Radar</div>
+        <div class="browser-actions">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark"></span>
+          <span>美股雷达</span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <a href="#overview">首页</a>
+          <a href="#watchlist">自选池</a>
+          <a href="#news">新闻</a>
+          <a href="#analysis">机构观点</a>
+          <a href="#xwatch">X 关注</a>
+        </nav>
+        <div class="actions">
+          <span class="status" id="status">准备刷新</span>
+          <button id="refreshButton" type="button" title="刷新最新行情和新闻">刷新</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="overview">
+          <div class="hero-bg"></div>
+          <div class="float-card person-card left-card">
+            <strong id="leaderSymbol">NVDA</strong>
+            <span>当前领涨观察</span>
+            <div class="mini-line"><i></i></div>
+          </div>
+          <div class="float-card person-card right-card">
+            <strong>Bloomberg / X</strong>
+            <span>机构与大咖信号</span>
+            <div class="mini-line"><i></i></div>
+          </div>
+          <div class="float-card center-card">
+            <span>本轮抓取</span>
+            <strong id="newsCount">--</strong>
+            <em>条中文标题资讯</em>
+          </div>
+
+          <div class="hero-copy">
+            <p class="eyebrow">US Market Intelligence</p>
+            <h1>读懂美股，<br>先看信号。</h1>
+            <p class="subtitle">围绕你的自选池自动聚合行情、机构媒体、财经分析和 X.com 关注源。新闻标题自动翻译成中文，英文原题保留在下方方便核对。</p>
+            <div class="hero-actions">
+              <button id="heroRefresh" type="button">更新资讯</button>
+              <a class="ghost-button" href="#news">查看新闻流</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="logo-strip" aria-label="信息来源">
+          <span>Bloomberg</span>
+          <span>CNBC</span>
+          <span>MarketWatch</span>
+          <span>Yahoo Finance</span>
+          <span>Seeking Alpha</span>
+          <span>X.com</span>
+        </section>
+
+        <section id="watchlist" aria-label="自选池行情">
+          <div class="market-strip" id="quoteGrid"></div>
+        </section>
+
+        <section class="dashboard-grid">
+          <section class="panel watch-panel">
+            <div class="panel-header">
+              <h2>自选池速览</h2>
+              <span id="marketState">--</span>
+            </div>
+            <div id="watchSummary" class="watch-summary"></div>
+          </section>
+
+          <section class="panel news-panel" id="news">
+            <div class="panel-header news-header">
+              <div>
+                <h2>中文新闻流</h2>
+                <p>标题已自动翻译，按自选池匹配、来源权重和发布时间排序。</p>
+              </div>
+              <div class="filters" id="filters"></div>
+            </div>
+            <div id="newsList" class="news-list"></div>
+          </section>
+
+          <section class="panel source-panel" id="analysis">
+            <div class="panel-header">
+              <h2>机构/分析来源</h2>
+            </div>
+            <div id="sourceList" class="source-list"></div>
+          </section>
+
+          <section class="panel x-panel" id="xwatch">
+            <div class="panel-header">
+              <h2>X.com 关注源</h2>
+            </div>
+            <div id="xList" class="x-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
